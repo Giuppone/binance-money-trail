@@ -75,6 +75,7 @@ input:not([type=checkbox]),select{font:14px var(--t);padding:7px;background:var(
 .boton{display:inline-block;background:var(--fg);color:var(--bg);padding:12px 20px;text-decoration:none;font:600 16px var(--t)}.boton:hover{background:var(--a)}
 .boton.vivo{background:#F28C28;color:#14171A;font-size:18px;padding:14px 24px;border-radius:6px;animation:titila 1.6s ease-in-out infinite}
 .boton.vivo:hover{background:#FFA348;animation-play-state:paused}
+.botones{display:flex;flex-direction:column;align-items:flex-start;gap:10px}.boton.kv{background:#4B3FB8;color:#fff;border-radius:999px;padding:8px 18px;font:700 14px 'Open Sans',system-ui,sans-serif;letter-spacing:.01em}.boton.kv:hover{background:#5B4FD0;color:#fff}
 @keyframes titila{0%,100%{box-shadow:0 0 0 0 rgba(242,140,40,.65);filter:brightness(1)}50%{box-shadow:0 0 0 12px rgba(242,140,40,0);filter:brightness(1.12)}}
 @media (prefers-reduced-motion:reduce){.boton.vivo{animation:none}}
 /* Actualización posterior al corte publicado: recuadro naranja, se agrega sin tocar lo anterior */
@@ -98,7 +99,7 @@ figure.f figcaption{font-size:15px;color:var(--tenue);margin-top:6px}.volver{fon
 <p class="autor">Author: Cristian Giuppone</p>
 <div class="aviso"><p><strong>What this page is and is not.</strong> It follows the XRP with public data only: the XRP Ledger, THORChain and Bitcoin. Every step has a link, so anyone can check it.</p><p>It does not identify people. The wallets are only addresses. THORChain is a public protocol used by many people; its vaults are not the attacker's wallets. This is a research and teaching exercise, not a forensic report for a court.</p></div>
 <div class="cifras"><div><b class="c1">233.5M</b><span>XRP stolen on 29 Oct (≈ USD 309M)</span></div>
-<div><b class="c2">233.6M</b><span>XRP spread by ryB7NE… from 5 Nov 14:56</span></div>
+<div><b class="c2">233.4M</b><span>XRP spread by ryB7NE… from 5 Nov 14:56</span></div>
 <div><b style="color:var(--a)">200.0M</b><span>XRP changed into Bitcoin on THORChain, net of refunds (≈ USD 265M)</span></div>
 <div><b class="c3">78</b><span>Bitcoin addresses get paid</span></div></div>
 </header>
@@ -129,7 +130,7 @@ figure.f figcaption{font-size:15px;color:var(--tenue);margin-top:6px}.volver{fon
 </section>
 
 <section><h2>3 · From 1 wallet to 78 Bitcoin addresses</h2>
-<p>ryB7NE… sent 233.6M XRP to 98 wallets. 57 of them sent XRP to THORChain: 6,378 swap tries, 315.4M XRP. THORChain sent 114.4M back in 3,937 refunds, so the net is 200.9M XRP: 200.0M to Bitcoin and 0.91M to Ethereum.</p>
+<p>ryB7NE… sent 233.4M XRP to 98 wallets. 57 of them sent XRP to THORChain: 6,378 swap tries, 315.4M XRP. THORChain sent 114.4M back in 3,937 refunds, so the net is 200.9M XRP: 200.0M to Bitcoin and 0.91M to Ethereum.</p>
 <figure class="f"><img src="xrp_thor.png" alt="ryB7NE… spreads the XRP to 98 wallets; 57 of them send it through 6 THORChain vaults to 78 Bitcoin addresses; one path, in red, ends in bc1qa5n7…" loading="lazy"><figcaption>Each line goes through the vault that took that swap. The red path ends in the Bitcoin address of the SOL route.</figcaption></figure>
 <h3>Patterns</h3>
 <ol class="pat">
@@ -258,7 +259,7 @@ figure.f figcaption{font-size:15px;color:var(--tenue);margin-top:6px}.volver{fon
 </section>
 
 <section><h2>7 · What is left</h2>
-<p>ryB7NE… still held 0.00M XRP when we read the balances (2026-11-19 02:06 UTC). All the wallets of the 2 Nov split have already passed their XRP on.</p>
+<p>ryB7NE… was empty when we read the balances (2026-11-21 16:41 UTC). All the wallets of the 2 Nov split have already passed their XRP on.</p>
 </section>
 
 <section><h2>8 · What we cannot say</h2>
@@ -272,6 +273,6 @@ figure.f figcaption{font-size:15px;color:var(--tenue);margin-top:6px}.volver{fon
 
 <section><h2>9 · Data and method</h2>
 <p>XRP Ledger: public nodes (account_tx) and XRPSCAN for names and balances. THORChain: memos in the XRP payments and the public API (/thorchain/vaults/asgard). Bitcoin: mempool.space and blockstream.info (the same data). We follow only native XRP, in payments of 1,000 XRP or more. A refund is matched to its swap by the hash in the memo. The Bitcoin side is matched by the hash in each THORChain payment (OP_RETURN "OUT:&lt;hash&gt;"). After that, in Bitcoin, we follow the outputs of each transaction that spends an address of the trail, in proportion to what that address put in.</p>
-<p class="nota">Payments up to 17 Nov 08:50 UTC. Balances read on 2026-11-19 02:06 UTC. <a href="index.html">Main article</a> · <a href="dashboard.html">Dashboard</a></p>
+<p class="nota">Payments up to 17 Nov 08:50 UTC. Balances read on 2026-11-21 16:41 UTC. <a href="index.html">Main article</a> · <a href="dashboard.html">Dashboard</a></p>
 </section>
 </div>
