@@ -76,6 +76,7 @@ input:not([type=checkbox]),select{font:14px var(--t);padding:7px;background:var(
 .boton{display:inline-block;background:var(--fg);color:var(--bg);padding:12px 20px;text-decoration:none;font:600 16px var(--t)}.boton:hover{background:var(--a)}
 .boton.vivo{background:#F28C28;color:#14171A;font-size:18px;padding:14px 24px;border-radius:6px;animation:titila 1.6s ease-in-out infinite}
 .boton.vivo:hover{background:#FFA348;animation-play-state:paused}
+.botones{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.boton.tour{border-radius:6px;padding:14px 24px;font-size:18px}
 @keyframes titila{0%,100%{box-shadow:0 0 0 0 rgba(242,140,40,.65);filter:brightness(1)}50%{box-shadow:0 0 0 12px rgba(242,140,40,0);filter:brightness(1.12)}}
 @media (prefers-reduced-motion:reduce){.boton.vivo{animation:none}}
 /* Actualización posterior al corte publicado: recuadro naranja, se agrega sin tocar lo anterior */
@@ -88,10 +89,10 @@ input:not([type=checkbox]),select{font:14px var(--t);padding:7px;background:var(
 :root[data-theme="dark"] .nuevo .ojo,:root[data-theme="dark"] .nar{color:#F2A65A}
 </style>
 <div class="w">
-<header><div class="ojo">RESEARCH · BINANCE HACK, 29 OCT 2026 · DATA UP TO 4 NOV 2026 · DASHBOARD UP TO 12 NOV 01:20 UTC</div>
+<header><div class="ojo">RESEARCH · BINANCE HACK, 29 OCT 2026 · DATA UP TO 4 NOV 2026 · DASHBOARD UPDATED 20 NOV 2026</div>
 <h1>On-chain Financial Forensics: the Binance hack</h1>
 <p class="bajada">Which wallets the money left, where it went, and which published facts hold up when we check them with public data.</p>
-<p style="margin-top:22px"><a class="boton vivo" href="dashboard.html">Open the dashboard →</a></p>
+<p class="botones" style="margin-top:22px"><a class="boton vivo" href="dashboard.html">Open the dashboard →</a><a class="boton tour" href="https://dev.cloud.kineviz.com/share/6b0050a8793478f84072b2f9/Binance%20(imported)/6b0050a8793478f84072b2fa/dashboard?workspace=dashboard" target="_blank" rel="noopener">Open the collab tour with Kineviz →</a></p>
 <p class="autor">Author: Cristian Giuppone</p>
 <div class="aviso"><p><strong>What this work is and is not.</strong> It is an exercise in money-flow analysis, made only with public blockchain data. It describes movements that anyone can check.</p><p>It does not identify people. Any names or labels about who did it come from the FBI, TRM Labs and Chainalysis, not from this work. A flagged address does not mean a guilty person. The case is still open and the amounts may change.</p></div>
 <div class="cifras"><div><b class="c1">36</b><span>claims confirmed on-chain</span></div><div><b class="c2">7</b><span>partly confirmed</span></div><div><b class="c3">1</b><span>contradicted by the data</span></div><div><b>2 + 2</b><span>not confirmed + out of scope</span></div></div>
@@ -262,7 +263,7 @@ input:not([type=checkbox]),select{font:14px var(--t);padding:7px;background:var(
 
 <section id="dashboard"><h2>7 · The dashboard</h2>
 <p>Eight tabs: summary, drain and destination by network, the path to the FBI list, preparation, funds by wallet, third-party leads, fake events and the contrast table. Each tab has its graph, the detail by wallet and the evidence with links. The network selector filters the graphs and the tables.</p>
-<p><a class="boton" href="dashboard.html">Open the dashboard</a></p></section>
+<p class="botones"><a class="boton" href="dashboard.html">Open the dashboard</a><a class="boton" href="https://dev.cloud.kineviz.com/share/6b0050a8793478f84072b2f9/Binance%20(imported)/6b0050a8793478f84072b2fa/dashboard?workspace=dashboard" target="_blank" rel="noopener">Open the collab tour with Kineviz</a></p></section>
 
 <section><h2>8 · The noise: USD 3,460 million that never existed</h2>
 <p>Fake events do not move money, but they do dirty the data. 27% of the token events of the traced wallets are fake.</p>
@@ -388,4 +389,7 @@ input:not([type=checkbox]),select{font:14px var(--t);padding:7px;background:var(
 </div>
 <script>
 const bs=[...document.querySelectorAll('#fil button')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('#t tr').forEach(r=>{r.hidden=!!b.dataset.f&&r.dataset.e!==b.dataset.f})});
+</script>
+<script>/* abierto como archivo local: los botones van a la copia publicada (el dashboard necesita http/https) */
+if(location.protocol==="file:")document.querySelectorAll('a[href="dashboard.html"]').forEach(a=>a.href="https://giuppone.github.io/binance-money-trail/"+a.getAttribute("href"));
 </script>
